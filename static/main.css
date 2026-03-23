@@ -1,0 +1,111 @@
+@import url(base.css);
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&display=swap");
+@import url(nav.css);
+.contact .card:first-child{
+  margin-top: 100px;
+}
+.contact{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.card{
+  margin-top: 30px;
+  align-items: center;
+  border: 3px solid var(--first-color);
+  border-radius: 12px;
+  width: 470px;
+  max-width: 585px;
+  height: 250px;
+}
+.card div img{
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin: 25px;
+}
+.card > div{
+  display: flex;
+  margin-top: -15px;
+}
+.card button{
+padding:5px;
+border-radius: 4px;
+cursor: pointer;
+}
+.deleted{
+  background-color: rgba(222, 11, 11, 0.8);
+  border-top-left-radius:10px ;
+}
+.edited{
+  background-color:gray;
+}
+
+.b_detail{
+  padding-left: 35px;
+  margin:0px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+
+}
+.b_detail p{
+    font-size:16px
+}
+.b_detail p u{
+    text-underline-offset:3px;
+}
+.mail p{
+    font-size: 18px;
+    margin-left: 90px;
+    /* padding:10px; */
+    text-decoration-line:underline ;
+    text-underline-offset:3px;
+}
+.mail p:not(:first-child){
+    text-underline-offset: 6px;
+    padding-left: 100px;
+}
+@media screen and (min-width: 1220px){
+ .contact{
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     column-gap: 20px;
+    }   
+  .contact div:nth-child(2){
+    margin-top: 100px;
+  }  
+  .contact div:nth-child(even){
+    margin-left: 20px;
+
+  }
+
+  .contact .card{
+    margin-left: 120px;
+    width: 515px; 
+  }
+}
+#liked{
+ background-color: green;
+}
+.message{
+  margin: 100px 120px -75px 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: green;
+  border: 2px solid var(--first-color);
+  border-radius: 12px;
+  padding: 10px 10px;
+  color: white;
+
+}
+.message button{
+  background-color: rgb(165, 8, 8);
+  color: white;
+  padding: 6px 8px;
+  border: 2px solid var(--title-color);
+  border-radius: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,39 @@
+@import url(nav.css);
+@import url(main.css);
+.search input{
+    width: 300px;
+    padding: 8px 10px;
+    border: 2px solid var(--title-color);
+    border-radius: 12px;
+}
+.search{
+    margin-right: 250px;
+}
+.search button{
+    padding: 7px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--title-color);
+}
+.search button:hover{
+    background-color: var(--first-color);
+    color: white;
+    transition: 0.7s;
+}
+.not h3{
+    margin:150px 120px;
+    font-size: 28px;
+    
+}
+.not{
+    width: 1200px;
+}
+@media screen and (max-width: 780px) {
+    .search button{
+      margin-right: 0;
+    }
+    .not h3{
+        margin: 120px 230px;
+        padding: 0px 150px;
+    }
+    
+}

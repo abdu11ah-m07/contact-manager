@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href={% static "./main.css" %}>
+      <title>Contact Manager</title>
+   </head>
+   <body>
+      <header class="header" id="header">
+         <nav class="nav containerbox">
+            <a href={% url "main" %}  class="nav__logo">Contact Manager</a>
+
+            <div class="nav__menu" id="nav-menu">
+               <ul class="nav__list">
+                
+
+                  <li class="nav__item">
+                     <a href="#" class="nav__link">Contacts</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="#" class="nav__link">Liked</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="{% url "add" %}" class="nav__link">Add a Contact</a>
+                  </li>
+               <div class="nav__close" id="nav-close">
+                <i class="ri-close-line"></i>
+             </div>
+          </div>
+
+          <div class="nav__actions">
+            <a href="{% url "search" %}"> <i class="ri-search-line nav__search" id="search-btn"></i></a>
+            <a href="{% url "login" %}"> <i class="ri-user-line nav__login" id="login-btn"></i></a>
+             <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+             </div>
+          </div>
+       </nav>
+    </header>
+    {% if messages %}
+    {% for message in messages  %}
+    <section class="message">
+      <p>{{message}}</p>
+      <button onclick="delCard(this)">X</button>
+    </section>
+    {% endfor %}
+    {% endif %}
+    <section class="contact">
+      {% for contact in contacts %}
+        <div  class="card">
+           <a href="{% url "del" contact.id %}"><button class="deleted"><i class="fa-solid fa-trash"></i></button></a>
+            <a  href="{% url "edit" contact.id %}"><button class="edited"><i class="fa-solid fa-pencil"></i></button></a>
+            <button id="liked"><i class="fa-solid fa-heart" ></i></button>
+            <div>
+                <img src={% static "./img/download.jpeg" %} alt="">
+              <span class="b_detail">
+                <p>First Name:  <u>{{contact.first_name}}</u></p>
+                <p>Last Name:  <u>{{contact.last_name}}</u></p>
+                <p>Address: <u> {{contact.address}}</u></p>
+              </span>
+            </div>
+            <span class="mail">
+                <p><i class="fa-solid fa-envelope">:</i> {{contact.email}}</p>
+                <p><i class="fa-solid fa-phone">:</i>{{contact.phone}}</p>
+            </span>
+        </div>
+        {% endfor %}
+        </section>
+<script>
+const navMenu = document.getElementById('nav-menu'),
+      navToggle = document.getElementById('nav-toggle'),
+      navClose = document.getElementById('nav-close')
+navToggle.addEventListener('click', () =>{
+   navMenu.classList.add('show-menu')
+})
+navClose.addEventListener('click', () =>{
+   navMenu.classList.remove('show-menu')
+})
+function delCard(btn){
+    btn.parentElement.remove()
+}
+function delContact(btn,id){
+  console.log(id)
+  fetch(`http://127.0.0.1:8000/del/${id}`)
+  .then(()=> btn.parentElement.remove())
+
+}
+</script>

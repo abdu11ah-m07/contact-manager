@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href={% static "./search.css" %}>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav containerbox">
+           <a href={% url "main" %}  class="nav__logo">Contact Manager</a>
+
+           <div class="nav__menu" id="nav-menu">
+              <ul class="nav__list">
+
+                <div>
+                    <form class="search" action={% url "search_c" %} method="get">
+                        
+                    <input type="search" placeholder="Search your Contact" name="q">
+                    <button type="submit">Search!</button>
+                </form>
+                
+                </div>
+               
+              <div class="nav__close" id="nav-close">
+               <i class="ri-close-line"></i>
+            </div>
+         </div>
+
+         <div class="nav__actions">
+           <a href="{% url "login" %}"> <i class="ri-user-line nav__login" id="login-btn"></i></a>
+            <div class="nav__toggle" id="nav-toggle">
+               <i class="ri-menu-line"></i>
+            </div>
+         </div>
+      </nav>
+   </header>
+   <section class="contact">
+    {% if contacts %}
+    {% for contact in contacts %}
+      <div  class="card">
+         <a href="{% url "del" contact.id %}"><button class="deleted"><i class="fa-solid fa-trash"></i></button></a>
+          <a  href="{% url "edit" contact.id %}"><button class="edited"><i class="fa-solid fa-pencil"></i></button></a>
+          <button id="liked"><i class="fa-solid fa-heart" ></i></button>
+          <div>
+              <img src={% static "./img/download.jpeg" %} alt="">
+            <span class="b_detail">
+              <p>First Name:  <u>{{contact.first_name}}</u></p>
+              <p>Last Name:  <u>{{contact.last_name}}</u></p>
+              <p>Address: <u> {{contact.address}}</u></p>
+            </span>
+          </div>
+          <span class="mail">
+              <p><i class="fa-solid fa-envelope">:</i> {{contact.email}}</p>
+              <p><i class="fa-solid fa-phone">:</i>{{contact.phone}}</p>
+          </span>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div  class="not"><h3 id="hiddenH3">Oops..No Search Results Found!</h3></div>
+      {% endif %}
+      </section>
+</body>
+</html>
+<script>
+    const navMenu = document.getElementById('nav-menu'),
+      navToggle = document.getElementById('nav-toggle'),
+      navClose = document.getElementById('nav-close')
+navToggle.addEventListener('click', () =>{
+   navMenu.classList.add('show-menu')
+})
+navClose.addEventListener('click', () =>{
+   navMenu.classList.remove('show-menu')
+})
+  </script>
+</script>

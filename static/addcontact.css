@@ -1,0 +1,36 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto:300);
+@import url(nav.css);
+@import url(base.css); 
+
+.form{
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+
+}
+.addpage{
+    margin:100px 15px;
+}
+.form input{
+    border: var(--first-color) 2px solid;
+    width: 350px;
+    padding: 10px 20px;
+
+}
+.form button{
+    width: 350px;
+    padding: 20px 0px;
+    background-color: white;
+    border: 3px solid var(--first-color);
+}
+.form button:hover{
+    background-color: var(--first-color);
+    color: white;
+    border: 2px solid var(--title-color);
+    transition: 0.7s;
+}
+.form img{
+    border-radius: 50%
+}
